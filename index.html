@@ -149,6 +149,13 @@
               <strong>Portfolio</strong>
               <a href="#projects">Explore projects</a>
             </div>
+            <div class="contact-card contact-card-interactive" id="openChatbotCard" role="button" tabindex="0" aria-label="Open AI chat assistant">
+              <strong>AI Assistant</strong>
+              <div class="chat-badge">
+                <span class="chat-badge-dot" aria-hidden="true"></span>
+                <span>Chat with Soumyajit's AI &rarr;</span>
+              </div>
+            </div>
           </div>
           <form class="contact-form" id="contactForm">
             <label>
@@ -221,7 +228,84 @@
       </div>
     </div>
 
+    <!-- Native AI Chatbot Widget -->
+    <div class="ai-chat-widget" id="aiChatWidget">
+      <!-- Floating Launcher Button -->
+      <button class="ai-chat-launcher" id="aiChatLauncher" aria-label="Toggle AI Assistant" title="Chat with Soumyajit's AI Assistant">
+        <svg class="chat-launcher-icon chat-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <svg class="chat-launcher-icon chat-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+        <span class="ai-launcher-ping" aria-hidden="true"></span>
+      </button>
+
+      <!-- Chat Window Dialog -->
+      <div class="ai-chat-window" id="aiChatWindow" role="dialog" aria-modal="true" aria-labelledby="chatHeaderTitle" aria-hidden="true">
+        <!-- Header -->
+        <div class="ai-chat-header">
+          <div class="ai-chat-header-info">
+            <div class="ai-avatar-badge" aria-hidden="true">
+              <span>SP</span>
+              <span class="ai-status-dot"></span>
+            </div>
+            <div>
+              <h3 id="chatHeaderTitle">Soumyajit's Assistant</h3>
+              <p>Ask about ML, projects, skills & contact</p>
+            </div>
+          </div>
+          <div class="ai-chat-header-actions">
+            <button class="ai-icon-btn" id="aiChatClearBtn" title="Clear conversation" aria-label="Clear chat">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              </svg>
+            </button>
+            <button class="ai-icon-btn" id="aiChatCloseBtn" title="Close chat" aria-label="Close chat window">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Question Suggestions -->
+        <div class="ai-chat-suggestions" id="aiChatSuggestions">
+          <button class="ai-chip" type="button" data-query="Tell me about Soumyajit Paul">👋 About</button>
+          <button class="ai-chip" type="button" data-query="What are your core programming and ML skills?">💻 Skills</button>
+          <button class="ai-chip" type="button" data-query="What projects have you built?">🚀 Projects</button>
+          <button class="ai-chip" type="button" data-query="How can I collaborate or work with you?">🤝 Collaborate</button>
+          <button class="ai-chip" type="button" data-query="What is your email and contact information?">📫 Contact</button>
+        </div>
+
+        <!-- Messages Area -->
+        <div class="ai-chat-messages" id="aiChatMessages" role="log" aria-live="polite"></div>
+
+        <!-- Composer / Input Form -->
+        <form class="ai-chat-composer" id="aiChatForm">
+          <input
+            type="text"
+            id="aiChatInput"
+            placeholder="Ask about skills, projects, experience..."
+            autocomplete="off"
+            required
+            aria-label="Your message to Soumyajit's Assistant"
+          />
+          <button type="submit" id="aiChatSendBtn" aria-label="Send message">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+
     <div class="custom-cursor" id="customCursor"></div>
+
     <script src="script.js"></script>
   </body>
 </html>

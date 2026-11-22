@@ -249,11 +249,13 @@ function openProjectModal(project) {
   `;
   projectModal.classList.add('active');
   projectModal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('modal-open');
 }
 
 function closeProjectModal() {
   projectModal.classList.remove('active');
   projectModal.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('modal-open');
 }
 
 function setupModalEvents() {
@@ -286,20 +288,48 @@ function setupNavigationToggle() {
 function setupCustomCursor() {
   if (!customCursor) return;
 
-  document.addEventListener('mousemove', (event) => {
-    customCursor.style.left = `${event.clientX}px`;
-    customCursor.style.top = `${event.clientY}px`;
+  let mouseX = -100;
+  let mouseY = -100;
+  let rafScheduled = false;
+
+  window.addEventListener(
+    'mousemove',
+    (event) => {
+      mouseX = event.clientX;
+      mouseY = event.clientY;
+
+      if (customCursor.style.opacity !== '1') {
+        customCursor.style.opacity = '1';
+      }
+
+      if (!rafScheduled) {
+        rafScheduled = true;
+        window.requestAnimationFrame(() => {
+          customCursor.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+          rafScheduled = false;
+        });
+      }
+    },
+    { passive: true }
+  );
+
+  document.addEventListener('mouseleave', () => {
+    customCursor.style.opacity = '0';
+  });
+
+  document.addEventListener('mouseenter', () => {
+    customCursor.style.opacity = '1';
   });
 
   document.addEventListener('mouseover', (event) => {
-    const target = event.target.closest('button, a, .social-door, .filter-button, .project-card button');
+    const target = event.target.closest('button, a, .social-door, .filter-button, .project-card button, [role="button"]');
     if (target) {
       customCursor.classList.add('cursor-active');
     }
   });
 
   document.addEventListener('mouseout', (event) => {
-    const target = event.target.closest('button, a, .social-door, .filter-button, .project-card button');
+    const target = event.target.closest('button, a, .social-door, .filter-button, .project-card button, [role="button"]');
     if (target) {
       customCursor.classList.remove('cursor-active');
     }
@@ -524,6 +554,210 @@ function animateProgressBars() {
   progressBars.forEach((bar) => observer.observe(bar));
 }
 
+function setupNativeAIChatbot() {
+  const launcher = document.getElementById('aiChatLauncher');
+  const chatWindow = document.getElementById('aiChatWindow');
+  const messagesContainer = document.getElementById('aiChatMessages');
+  const form = document.getElementById('aiChatForm');
+  const input = document.getElementById('aiChatInput');
+  const sendBtn = document.getElementById('aiChatSendBtn');
+  const closeBtn = document.getElementById('aiChatCloseBtn');
+  const clearBtn = document.getElementById('aiChatClearBtn');
+  const suggestions = document.getElementById('aiChatSuggestions');
+  const contactCard = document.getElementById('openChatbotCard');
+
+  if (!launcher || !chatWindow || !form || !input || !messagesContainer) return;
+
+  let conversationHistory = [];
+  let isSending = false;
+
+  // Safe formatting for assistant replies (bold, links, lists, paragraphs)
+  function formatMarkdown(text) {
+    if (!text) return '';
+    let escaped = text
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+
+    // Bold: **text**
+    escaped = escaped.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+    // Markdown Links: [label](url)
+    escaped = escaped.replace(
+      /\[([^\]]+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+)\)/g,
+      '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
+    );
+
+    // Bulleted lists and paragraphs
+    const lines = escaped.split('\n');
+    let inList = false;
+    const formatted = [];
+
+    for (let line of lines) {
+      const trimmed = line.trim();
+      if (trimmed.startsWith('• ') || trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
+        if (!inList) {
+          formatted.push('<ul>');
+          inList = true;
+        }
+        formatted.push(`<li>${trimmed.substring(2)}</li>`);
+      } else {
+        if (inList) {
+          formatted.push('</ul>');
+          inList = false;
+        }
+        if (trimmed) {
+          formatted.push(`<p>${line}</p>`);
+        }
+      }
+    }
+    if (inList) formatted.push('</ul>');
+
+    return formatted.join('');
+  }
+
+  function appendMessage(text, sender = 'bot') {
+    const msgEl = document.createElement('div');
+    msgEl.className = `chat-msg chat-msg-${sender}`;
+    if (sender === 'user') {
+      msgEl.textContent = text;
+    } else {
+      msgEl.innerHTML = formatMarkdown(text);
+    }
+    messagesContainer.appendChild(msgEl);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    return msgEl;
+  }
+
+  function showTypingIndicator() {
+    const typingEl = document.createElement('div');
+    typingEl.className = 'chat-msg chat-msg-bot chat-typing';
+    typingEl.id = 'chatTypingIndicator';
+    typingEl.innerHTML = '<span></span><span></span><span></span>';
+    messagesContainer.appendChild(typingEl);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+  }
+
+  function removeTypingIndicator() {
+    const el = document.getElementById('chatTypingIndicator');
+    if (el) el.remove();
+  }
+
+  function initWelcomeMessage() {
+    messagesContainer.innerHTML = '';
+    conversationHistory = [];
+    appendMessage(
+      `Hello! 👋 I'm **Soumyajit's AI Assistant**.\n\nI have complete knowledge of his machine learning work, Python projects, academic background at EIILM-Kolkata, and how to get in touch for collaborations or freelance opportunities.\n\nWhat would you like to know?`,
+      'bot'
+    );
+  }
+
+  function openChat() {
+    launcher.classList.add('active');
+    chatWindow.classList.add('active');
+    chatWindow.setAttribute('aria-hidden', 'false');
+    if (messagesContainer.children.length === 0) {
+      initWelcomeMessage();
+    }
+    setTimeout(() => input.focus(), 120);
+  }
+
+  function closeChat() {
+    launcher.classList.remove('active');
+    chatWindow.classList.remove('active');
+    chatWindow.setAttribute('aria-hidden', 'true');
+  }
+
+  function toggleChat() {
+    if (chatWindow.classList.contains('active')) {
+      closeChat();
+    } else {
+      openChat();
+    }
+  }
+
+  launcher.addEventListener('click', toggleChat);
+  if (closeBtn) closeBtn.addEventListener('click', closeChat);
+  if (clearBtn) clearBtn.addEventListener('click', initWelcomeMessage);
+
+  if (contactCard) {
+    contactCard.addEventListener('click', openChat);
+    contactCard.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openChat();
+      }
+    });
+  }
+
+  // Handle message sending to local /api/chat
+  async function sendMessage(userText) {
+    const text = (userText || input.value || '').trim();
+    if (!text || isSending) return;
+
+    input.value = '';
+    appendMessage(text, 'user');
+    isSending = true;
+    input.disabled = true;
+    if (sendBtn) sendBtn.disabled = true;
+
+    showTypingIndicator();
+
+    try {
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: text,
+          history: conversationHistory
+        })
+      });
+
+      removeTypingIndicator();
+
+      if (!response.ok) {
+        throw new Error(`Server returned ${response.status}`);
+      }
+
+      const data = await response.json();
+      const botReply =
+        data.reply ||
+        "I couldn't process that question right now. Feel free to email Soumyajit directly at soumyajitpaul1947@gmail.com!";
+
+      appendMessage(botReply, 'bot');
+      conversationHistory.push({ role: 'user', content: text });
+      conversationHistory.push({ role: 'assistant', content: botReply });
+    } catch (err) {
+      console.warn('Chat error:', err);
+      removeTypingIndicator();
+      appendMessage(
+        "I'm currently unable to reach the local server. Make sure `node server.js` is running!\n\nYou can also contact Soumyajit directly at soumyajitpaul1947@gmail.com.",
+        'bot'
+      );
+    } finally {
+      isSending = false;
+      input.disabled = false;
+      if (sendBtn) sendBtn.disabled = false;
+      input.focus();
+    }
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    sendMessage();
+  });
+
+  // Suggestion chips
+  if (suggestions) {
+    suggestions.addEventListener('click', (e) => {
+      const chip = e.target.closest('.ai-chip');
+      if (chip && chip.dataset.query) {
+        sendMessage(chip.dataset.query);
+      }
+    });
+  }
+}
+
 function init() {
   buildSkills();
   buildCertificates();
@@ -541,6 +775,7 @@ function init() {
   setupCertificateCarousel();
   setupContactUnlock();
   animateProgressBars();
+  setupNativeAIChatbot();
 }
 
 init();

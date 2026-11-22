@@ -1,0 +1,112 @@
+{
+  "name": "Soumyajit Paul",
+  "title": "Machine Learning & Data Analysis | BCA Student",
+  "location": "Belgharia, Kolkata, West Bengal (PIN: 700056)",
+  "contact": {
+    "email": "soumyajitpaul1947@gmail.com",
+    "phone": "+91 9830419924",
+    "linkedin": "https://www.linkedin.com/in/soumyajit-paul-ai/",
+    "github": "https://github.com/soumyajitpaul1947-ai",
+    "instagram": "https://www.instagram.com/soumyajit_clicks/",
+    "facebook": "https://facebook.com/soumyajit.paul"
+  },
+  "collaboration_policy": "If someone asks to collaborate, hire, or work with Soumyajit, share his email (soumyajitpaul1947@gmail.com) and invite them to reach out directly through email.",
+  "about": "Soumyajit Paul is a BCA student at EIILM-Kolkata focused on machine learning and data analysis, with hands-on experience building and deploying models in Python. He has trained 30+ students in computer science fundamentals and competed in 7+ hackathons and game jams, shipping working prototypes under tight deadlines. He specializes in designing user-centered interfaces, ML pipelines, and interactive web applications.",
+  "education": [
+    {
+      "degree": "Bachelor of Computer Application (BCA)",
+      "institution": "EIILM-KOLKATA (Salt Lake, Sector V)",
+      "specialization": "Machine Learning",
+      "current_status": "3rd Year (persuading degree, passing out in 2028)",
+      "performance": "Average CGPA above 7.5 (7.4)"
+    },
+    {
+      "level": "Higher Secondary Examination (Classes 11 - 12)",
+      "stream": "Commerce",
+      "institution": "Belgharia Deshopriya Vidyaniketan, Belgharia",
+      "period": "2022 - 2024",
+      "performance": "81% marks"
+    },
+    {
+      "level": "Madhyamik / Primary & Secondary Schooling (KG to Class 10)",
+      "institution": "Ramakrishna Vivekananda Mission, Gopal Govinda Academy, Barrackpore",
+      "period": "2011 - 2022",
+      "performance": "70% marks"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Gen AI Annotator",
+      "company": "RT Network Solutions",
+      "period": "01/26 - 04/26",
+      "highlights": [
+        "Annotated 100+ AI training samples at 97% accuracy",
+        "Delivered 98% of assignments ahead of deadline",
+        "Standardized labeling guidelines with a 50+ person team"
+      ]
+    },
+    {
+      "role": "Educator & Programming Instructor",
+      "organization": "Towards Life Foundation (Shri Shri Saradeswari Ashram and Hindu Girls' School)",
+      "period": "2025 - Present",
+      "highlights": [
+        "Taught 50+ practical programming lessons to 30+ students in computer science fundamentals",
+        "Sustained 90%+ student satisfaction"
+      ]
+    },
+    {
+      "role": "Developer & Team Lead",
+      "organization": "Offline & Online Hackathons and Game Jams",
+      "period": "2024",
+      "highlights": [
+        "Participated in 7+ hackathons and game jams, developing innovative prototypes under tight deadlines",
+        "Led 4-person teams on 10+ prototypes, contributing to development, design, and problem-solving",
+        "Presented projects and demonstrated solutions to judges and audiences"
+      ]
+    },
+    {
+      "role": "Academic Project Lead",
+      "institution": "EIILM-KOLKATA",
+      "period": "2024",
+      "highlights": [
+        "Presented 10+ course projects across Web Development, Machine Learning, and Data Analysis",
+        "Researched and reported on Machine learning fundamentals, Database design, and Software engineering practices",
+        "Organized 5+ academic events for 100+ participants"
+      ]
+    }
+  ],
+  "skills": {
+    "programming_languages": ["Python", "SQL", "JavaScript", "Java", "C"],
+    "machine_learning_data": ["scikit-learn", "pandas", "NumPy", "Matplotlib", "Data Analysis", "Model Deployment"],
+    "tools": ["Git", "GitHub", "Jupyter", "VS Code", "Unity", "C#"],
+    "soft_skills": ["Communication", "Leadership", "Team Collaboration", "Problem Solving"]
+  },
+  "languages": [
+    { "language": "English", "proficiency": "Advanced (C1)" },
+    { "language": "Hindi", "proficiency": "Intermediate (B1)" },
+    { "language": "Bengali", "proficiency": "Native" }
+  ],
+  "projects": [
+    {
+      "title": "Personal & Photography Portfolio",
+      "tech": "HTML5, CSS3, JavaScript",
+      "description": "Interactive, responsive portfolio showcasing personal projects, certificates, visual storytelling, and photography."
+    },
+    {
+      "title": "Academic Dashboard",
+      "tech": "Data Analytics & Web Visualization",
+      "description": "Advanced dashboard visualizing assignments, academic deadlines, and stress tracking for quick insights."
+    },
+    {
+      "title": "Steganography Tool",
+      "tech": "Python",
+      "description": "Python security tool to hide and extract confidential data within image files using LSB (Least Significant Bit) encoding."
+    },
+    {
+      "title": "Air Traffic & Void Protocol",
+      "tech": "Unity, C#",
+      "description": "Two 2D game projects built in Unity and C#, featuring physics-based movement, shooting mechanics, and dynamic scoring."
+    }
+  ],
+  "hobbies": ["Travelling", "Photography", "Drawing", "Gaming"]
+}
