@@ -647,7 +647,7 @@ function setupNativeAIChatbot() {
     messagesContainer.innerHTML = '';
     conversationHistory = [];
     appendMessage(
-      `Hello! 👋 I'm **Soumyajit's AI Assistant**.\n\nI have complete knowledge of his machine learning work, Python projects, academic background at EIILM-Kolkata, and how to get in touch for collaborations or freelance opportunities.\n\nWhat would you like to know?`,
+      `Hello! 👋 I'm **Soumyajit's AI Assistant**.\n\nAsk me anything about Soumyajit's skills, projects, experience, or contact information.`,
       'bot'
     );
   }
